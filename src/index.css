@@ -1,0 +1,22 @@
+/* Global base styles: a full-screen black stage with no page scrolling. */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
