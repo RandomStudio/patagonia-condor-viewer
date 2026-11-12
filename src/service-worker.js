@@ -10,7 +10,7 @@
 
 // Filled in at build time.
 const VERSION = __VERSION__; // changes whenever any built file or this code changes
-const FILES = __FILES__; // every file in dist/, relative to this script
+const FILES = __FILES__; // every file in dist/, relative to this script ("./" is the start page)
 
 const CACHE = `patagonia-${VERSION}`;
 
@@ -57,10 +57,10 @@ async function respond(request) {
   const path = new URL(request.url).pathname;
   const cache = await caches.open(CACHE);
 
-  // The app is a single page, so every page load is answered with index.html.
+  // The app is a single page, so every page load is answered with the cached start page ("./").
   // ignoreVary: servers may send "Vary: Origin" (Vite's preview does), which would make the
   // app's script and stylesheet requests miss the cache. Our files are the same for everyone.
-  const cached = await cache.match(request.mode === 'navigate' ? 'index.html' : request, { ignoreVary: true });
+  const cached = await cache.match(request.mode === 'navigate' ? './' : request, { ignoreVary: true });
   if (cached) {
     log('from cache:  ', path);
     return cached;

@@ -39,9 +39,13 @@ function serviceWorker(): Plugin {
       }
       const version = hash.digest('hex').slice(0, 8);
 
+      // Cache the start page as "./" rather than "index.html": some hosts (Cloudflare Pages, for one)
+      // redirect /index.html to /, and browsers refuse a redirected response for a page load.
+      const urls = files.map((file) => (file === 'index.html' ? './' : file));
+
       const sw = template
         .replace('__VERSION__', JSON.stringify(version))
-        .replace('__FILES__', JSON.stringify(files, null, 2));
+        .replace('__FILES__', JSON.stringify(urls, null, 2));
       writeFileSync(join(outDir, 'sw.js'), sw);
 
       console.log(`\nservice worker: dist/sw.js caches ${files.length} files (version ${version})`);
