@@ -26,8 +26,11 @@ Both `dev` and `preview` also listen on the local network. To test on the iPad, 
 ```
 index.html        Page shell (viewport settings for iPad)
 vite.config.ts    Vite configuration
-public/           Files served as-is (media and icons will go here)
+public/           Files served as-is
+public/media/     Content images
 src/main.tsx      Mounts the React app
-src/App.tsx       Root component
+src/App.tsx       Root component; holds the navigation state
+src/content.ts    The content sequence (data only)
+src/Viewer.tsx    Shows one content item
 src/index.css     Global styles
 ```

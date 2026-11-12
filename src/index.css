@@ -15,8 +15,42 @@ body {
 }
 
 .app {
-  display: flex;
+  position: relative;
   height: 100%;
+}
+
+/* Fill the screen; `contain` shows the whole image, with black bars if the aspect ratios differ. */
+.viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Temporary on-screen controls (Stage 2 testing only). */
+.controls {
+  position: absolute;
+  /* Keep clear of the iPad home indicator. */
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 60%);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 15%);
+  color: inherit;
+  font: inherit;
+  /* Stop iPad Safari from zooming in when Next is tapped quickly twice. */
+  touch-action: manipulation;
 }
