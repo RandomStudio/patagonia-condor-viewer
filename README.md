@@ -31,15 +31,17 @@ Production builds include a service worker (`dist/sw.js`, generated from `src/se
 ## Project structure
 
 ```
-index.html        Page shell (viewport settings for iPad)
-vite.config.ts    Vite configuration
-public/           Files served as-is
-public/media/     Content images
-src/main.tsx      Mounts the React app
-src/App.tsx       Root component; holds the navigation state
-src/content.ts    The content sequence (data only)
-src/Viewer.tsx    Shows one content item
-src/index.css     Global styles
-src/service-worker.js       Service worker template (offline caching)
+index.html                    Page shell (iPad viewport, manifest and icon links)
+vite.config.ts                Vite configuration, including the service worker build step
+public/                       Files served as-is
+public/manifest.webmanifest   App name, icons and display mode (for installing)
+public/icons/                 App icons (icon.svg is the source of the PNGs)
+public/media/                 Content images
+src/main.tsx                  Mounts the React app
+src/App.tsx                   Root component; holds the navigation state
+src/content.ts                The content sequence (data only)
+src/Viewer.tsx                Shows one content item
+src/index.css                 Global styles
+src/service-worker.js         Service worker template (offline caching)
 src/registerServiceWorker.ts  Registers the service worker in production builds
 ```

@@ -8,6 +8,16 @@
     -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Hidden Treasures of Wild Patagonia</title>
+
+    <!-- Installable app: name, icons and display mode live in the manifest. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+
+    <!-- iPadOS uses this icon on the Home Screen (it rounds the corners itself). -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!-- In the installed app, let the page run underneath the status bar for a full-screen picture. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   </head>
   <body>
     <div id="root"></div>
