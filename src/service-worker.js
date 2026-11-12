@@ -31,7 +31,9 @@ async function install() {
   log('install complete: all files cached');
 }
 
-// 2. Activate: this version takes over. Delete caches left by older versions.
+// 2. Activate: this version takes over. Delete caches left by older versions, then take
+//    control of pages that are already open. Without that, the page from the very first
+//    visit keeps going to the network, so slides not yet seen fail if the connection drops.
 self.addEventListener('activate', (event) => {
   event.waitUntil(activate());
 });
@@ -43,7 +45,8 @@ async function activate() {
       await caches.delete(name);
     }
   }
-  log(`version ${VERSION} is active`);
+  await self.clients.claim();
+  log(`version ${VERSION} is active and controls open pages`);
 }
 
 // 3. Fetch: every request the page makes passes through here.

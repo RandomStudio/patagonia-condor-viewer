@@ -19,6 +19,10 @@ export function registerServiceWorker() {
       : '[app] page loaded from the network (no service worker in control yet)',
   );
 
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    console.log('[app] service worker has taken control of this page');
+  });
+
   // Register after the page has loaded, so caching doesn't compete with the first screen.
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(
