@@ -21,6 +21,13 @@ A React + TypeScript progressive web app (PWA) for a binocular-style installatio
 
 Both `dev` and `preview` also listen on the local network. To test on the iPad, connect it to the same Wi-Fi network and open the **Network** URL that Vite prints in the terminal.
 
+## Offline support
+
+Production builds include a service worker (`dist/sw.js`, generated from `src/service-worker.js` by a small plugin in `vite.config.ts`). On the first visit it caches every file in `dist/`; after that the app loads entirely from the cache, with or without a server. It logs each step to the browser console with an `[sw]` prefix.
+
+- It is not active during `npm run dev`, so development never shows stale files.
+- Service workers only run on `localhost` or over HTTPS, so the iPad cannot use it via the local-network `http://` address.
+
 ## Project structure
 
 ```
@@ -33,4 +40,6 @@ src/App.tsx       Root component; holds the navigation state
 src/content.ts    The content sequence (data only)
 src/Viewer.tsx    Shows one content item
 src/index.css     Global styles
+src/service-worker.js       Service worker template (offline caching)
+src/registerServiceWorker.ts  Registers the service worker in production builds
 ```
