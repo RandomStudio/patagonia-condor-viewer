@@ -34,7 +34,7 @@ Production builds include a service worker (`dist/sw.js`, generated from `src/se
 index.html                    Page shell (iPad viewport, manifest and icon links)
 vite.config.ts                Vite configuration, including the service worker build step
 public/                       Files served as-is
-public/manifest.webmanifest   App name, icons and display mode (for installing)
+public/manifest.json          App name, icons and display mode (for installing)
 public/icons/                 App icons (icon.svg is the source of the PNGs)
 public/media/                 Content images
 src/main.tsx                  Mounts the React app
