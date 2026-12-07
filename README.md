@@ -2,6 +2,8 @@
 
 A React + TypeScript progressive web app (PWA) for a binocular-style installation running on an iPad. Visitors turn a physical rotary wheel to move through a continuous sequence of images and videos. The wheel is read by a microcontroller that acts as a USB keyboard: clockwise types Right Arrow, anticlockwise Left Arrow.
 
+The repository also holds the microcontroller's code (`firmware/`) and the 3D-printable viewer housing (`housing/`).
+
 There are two versions, built from the same code:
 
 | Version          | Shows                                                                                         | Build                 | Output        |
@@ -90,5 +92,6 @@ src/service-worker.js            Service worker template (offline caching)
 src/registerServiceWorker.ts     Registers the service worker in production builds
 scripts/visual-check-images.mjs  Generates the visual-check slides
 scripts/visual-check-photos/     Photos for those slides, scaled and cropped, with credits
+firmware/                        Code for the rotary wheel's microcontroller, see firmware/README.md
 housing/                         3D-printable viewer and case (STL files), see housing/README.md
 ```

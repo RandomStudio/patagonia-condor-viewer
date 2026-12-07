@@ -19,7 +19,7 @@ function App() {
     setIndex((current) => wrap(current + step, content.length));
   }, []);
 
-  // The rotary wheel is a USB keyboard to the iPad (see ipad/encoder_keyboard):
+  // The rotary wheel is a USB keyboard to the iPad (see firmware/):
   // each click clockwise types Right Arrow, each click anticlockwise Left Arrow.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
