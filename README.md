@@ -34,19 +34,16 @@ On the iPad, always open it **from the Home Screen**, in landscape with rotation
 
 ## Scripts
 
-| Command                 | What it does                                                               |
-| ----------------------- | -------------------------------------------------------------------------- |
-| `npm install`           | Install dependencies                                                       |
-| `npm run dev`           | Start the dev server with hot reload at http://localhost:5173              |
-| `npm run dev:check`     | The same, for the visual-check version                                     |
-| `npm run build`         | Type-check, then write a production build of the normal version to `dist/` |
-| `npm run build:check`   | The same for the visual-check version, to `dist-check/`                    |
-| `npm run preview`       | Serve `dist/` at http://localhost:4173                                     |
-| `npm run preview:check` | Serve `dist-check/` at http://localhost:4173                               |
-| `npm run images:check`  | Regenerate the visual-check slides (see below)                             |
-| `npm run lint`          | Lint the source with oxlint                                                |
-| `npm run format`        | Format all files with Prettier                                             |
-| `npm run format:check`  | Check formatting without changing files                                    |
+| Command               | What it does                                                  |
+| --------------------- | ------------------------------------------------------------- |
+| `npm run dev`         | Start the dev server with hot reload at http://localhost:5173 |
+| `npm run build`       | Type-check, then build the normal version to `dist/`          |
+| `npm run build:check` | The same for the visual-check version, to `dist-check/`       |
+| `npm run preview`     | Serve the build in `dist/` at http://localhost:4173           |
+| `npm run lint`        | Lint the source with oxlint                                   |
+| `npm run format`      | Format all files with Prettier                                |
+
+For the visual-check version, use `npm run dev -- --mode check` and `npm run preview -- --outDir dist-check`.
 
 The dev and preview servers also listen on the local network. To try the app on the iPad without uploading it, connect to the same Wi-Fi and open the **Network** address that Vite prints. Offline mode doesn't work that way, because it needs HTTPS.
 
@@ -69,7 +66,7 @@ The slides are full-screen images (2420 × 1668, the iPad Pro 11-inch's own pixe
 | 4–5. Landscape | Flat (2D) and stereo (3D) drawing                                                                                                                               |
 | 6–10. Photos   | Real photographic content                                                                                                                                       |
 
-`scripts/visual-check-images.mjs` generates them into `src/media/visual-check/`, with the lens positions and optics as constants at the top. The photos come from Wikimedia Commons; their authors and licences are in `src/media/visual-check/CREDITS.txt` and on each slide (outside the lenses).
+`node scripts/visual-check-images.mjs` generates them into `src/media/visual-check/`, with the lens positions and optics as constants at the top. The photos come from Wikimedia Commons; their authors and licences are in `src/media/visual-check/CREDITS.txt` and on each slide (outside the lenses).
 
 ## Project structure
 

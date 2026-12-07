@@ -16,7 +16,7 @@ The `+` and `SW` pins stay unconnected. The XIAO plugs into the iPad's USB-C por
 
 **Arduino IDE:**
 
-1. Under Settings → Additional boards manager URLs, add `https://espressif.github.io/arduino-esp32/package_esp32_index.json`.
+1. In the IDE's settings, under **Additional boards manager URLs**, add `https://espressif.github.io/arduino-esp32/package_esp32_index.json`.
 2. Install **esp32 by Espressif Systems** in the Boards Manager (tested with 3.3.11).
 3. Select the board **XIAO_ESP32S3**, then in the Tools menu set:
    - **USB Mode:** USB-OTG (TinyUSB)
@@ -27,6 +27,8 @@ The `+` and `SW` pins stay unconnected. The XIAO plugs into the iPad's USB-C por
 **arduino-cli:**
 
 ```sh
+arduino-cli core install esp32:esp32 \
+  --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli board list   # find the port, for example /dev/cu.usbmodem1101
 arduino-cli compile --upload -p <port> \
   --fqbn esp32:esp32:XIAO_ESP32S3:USBMode=default,CDCOnBoot=cdc,UploadMode=cdc \
