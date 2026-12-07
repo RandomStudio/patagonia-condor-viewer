@@ -4,8 +4,8 @@
  * This file is a template. After each production build, vite.config.ts fills in
  * the two build-time values below and writes the result to dist/sw.js.
  *
- * It runs in the browser separately from the page, and logs everything it does
- * with a "[sw]" prefix so you can follow along in the developer tools.
+ * It runs in the browser separately from the page. It logs installs, updates and anything
+ * it has to fetch from the network with a "[sw]" prefix, visible in the developer tools.
  */
 
 // Filled in at build time.
@@ -64,10 +64,7 @@ async function respond(request) {
   // ignoreVary: servers may send "Vary: Origin" (Vite's preview does), which would make the
   // app's script and stylesheet requests miss the cache. Our files are the same for everyone.
   const cached = await cache.match(request.mode === 'navigate' ? './' : request, { ignoreVary: true });
-  if (cached) {
-    log('from cache:  ', path);
-    return cached;
-  }
+  if (cached) return cached;
 
   log('from network:', path);
   return fetch(request);

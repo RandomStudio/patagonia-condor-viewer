@@ -5,7 +5,6 @@
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
     "types": ["vite/client"],
-    "allowArbitraryExtensions": true,
     /* vite.config.ts points this at the placeholder or visual-check list; both have the same type */
     "paths": { "@content-list": ["./src/content/placeholders.ts"] },
     "skipLibCheck": true,
