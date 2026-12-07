@@ -19,7 +19,7 @@ There are two versions of the app, built from the same code:
 
 The app has to be served over HTTPS, without password protection, to install and work offline. We use Cloudflare Workers:
 
-1. **Build:** `npm install`, then `npm run build` or `npm run build:check`.
+1. **Build** (needs Node.js 20.19+ or 22.12+): `npm install`, then `npm run build` or `npm run build:check`.
 2. **Upload:** in the Cloudflare dashboard, create a Worker from static files and drag in `dist/` or `dist-check/`. Use a separate Worker for each version, for example `patagonia-viewer` and `patagonia-viewer-check`. To update, upload again to the same Worker.
 3. **Install:** on the iPad, open the address in Safari. Tap **Share** (on some versions under **•••**) → **Add to Home Screen**, leave **Open as Web App** on if shown, and tap **Add**. The visual-check version is named "Visual check".
 4. **First launch:** open the app from the Home Screen while online and wait about 10 seconds while it saves everything. To test: turn on Airplane Mode, close the app completely, open it again and step through every image.
@@ -32,25 +32,6 @@ Always open the app from its Home Screen icon. In a Safari tab the address bar t
 **Controls:** the wheel, plugged into the iPad's USB-C port through a hub with charging pass-through, or Right / Left Arrow on a keyboard. The Previous / Next buttons are temporary, for testing by touch.
 
 **Other devices:** iPhone works like the iPad. On Android, use Chrome's ⋮ menu → **Install app**. On a Mac or PC, use the install button in Chrome's or Edge's address bar.
-
-## Development
-
-Requires Node.js 20.19+ or 22.12+.
-
-| Command               | What it does                                                  |
-| --------------------- | ------------------------------------------------------------- |
-| `npm run dev`         | Start the dev server with hot reload at http://localhost:5173 |
-| `npm run build`       | Type-check, then build the normal version to `dist/`          |
-| `npm run build:check` | The same for the visual-check version, to `dist-check/`       |
-| `npm run preview`     | Serve the build in `dist/` at http://localhost:4173           |
-| `npm run lint`        | Lint with oxlint                                              |
-| `npm run format`      | Format with Prettier                                          |
-
-For the visual-check version, use `npm run dev -- --mode check` and `npm run preview -- --outDir dist-check`. Both servers also listen on the local network, so the iPad can open the **Network** address that Vite prints (on the same Wi-Fi). Offline mode needs HTTPS, so it doesn't work that way.
-
-**Content:** `src/content/placeholders.ts` and `src/content/visual-check.ts` list each version's images. `vite.config.ts` picks one, so each build contains only its own images.
-
-**Offline:** a plugin in `vite.config.ts` turns `src/service-worker.js` into `sw.js`, with a list of every file in the build. On the first visit the app saves all of them, and from then on it loads only from that copy. It isn't active during `npm run dev`. Its console messages start with `[sw]` (on the iPad: Safari on a Mac → **Develop** → the iPad).
 
 ## Visual-check slides
 
