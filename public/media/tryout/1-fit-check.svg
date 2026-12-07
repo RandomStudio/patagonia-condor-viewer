@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2420" height="1668" viewBox="0 0 2420 1668">
-<title>Visual check 1: fit check</title>
+<title>Try-out 1: fit check</title>
 <style>text { font-family: -apple-system, system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif; }</style>
 <defs><clipPath id="left-opening"><circle cx="880" cy="834" r="561.26"/></clipPath><clipPath id="left-half"><rect x="0" y="0" width="1204.8" height="1668"/></clipPath><clipPath id="right-opening"><circle cx="1540" cy="834" r="561.26"/></clipPath><clipPath id="right-half"><rect x="1215.2" y="0" width="1204.8" height="1668"/></clipPath></defs>
 <rect width="2420" height="1668" fill="#000"/>

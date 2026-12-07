@@ -1,22 +1,26 @@
 /**
- * The content sequence, in display order.
+ * The images the app shows, in order.
  *
- * This file is data only: components render whatever is listed here and
- * know nothing about specific images.
- *
- * There are two versions of the app, chosen when it is built (see README):
- * - the normal version shows the placeholders (src/content/placeholders.ts);
- * - the visual-check version (`--mode check`) shows the test slides and photos for the viewer housing
- *   (src/content/visual-check.ts).
- * vite.config.ts points `@content-list` at one of the two, so a build contains, and caches for offline use,
- * only its own version's images.
+ * For now these are the try-out images in public/media/tryout/, made by scripts/tryout-images.mjs.
+ * Photo credits: public/media/tryout/CREDITS.txt.
  */
 
 export interface ContentItem {
-  /** URL of the image, as returned by importing the image file. */
+  /** Address of the image. */
   src: string;
   /** Short description of the image, read by screen readers. */
   alt: string;
 }
 
-export { content } from '@content-list';
+export const content: ContentItem[] = [
+  { src: 'media/tryout/1-fit-check.svg', alt: 'Try-out 1: fit check, rings around each lens centre' },
+  { src: 'media/tryout/2-sharpness.svg', alt: 'Try-out 2: sharpness text and distortion grid' },
+  { src: 'media/tryout/3-alignment.svg', alt: 'Try-out 3: vertical alignment of the two eyes' },
+  { src: 'media/tryout/4-landscape-2d.svg', alt: 'Try-out 4: landscape, flat (2D)' },
+  { src: 'media/tryout/5-landscape-3d.svg', alt: 'Try-out 5: landscape, stereo (3D)' },
+  { src: 'media/tryout/6-photo-fitzroy.svg', alt: 'Fitz Roy above a glacial lake' },
+  { src: 'media/tryout/7-photo-cuernos.svg', alt: 'Cuernos del Paine at sunrise' },
+  { src: 'media/tryout/8-photo-glacier.svg', alt: 'Perito Moreno Glacier' },
+  { src: 'media/tryout/9-photo-guanaco.svg', alt: 'A guanaco on a hillside' },
+  { src: 'media/tryout/10-photo-puma.svg', alt: 'A puma in the grass' },
+];

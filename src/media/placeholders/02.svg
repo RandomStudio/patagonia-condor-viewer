@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
-  <rect width="1600" height="1200" fill="#2e5c8a" />
-  <rect x="40" y="40" width="1520" height="1120" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="8" />
-  <text x="800" y="600" fill="#fff" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="480" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
-  <text x="800" y="1040" fill="#fff" fill-opacity="0.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="56" text-anchor="middle">Placeholder 2 of 5</text>
-</svg>

@@ -1,21 +1,21 @@
 /**
- * Writes the visual-check images for the binocular viewer in ../ipad/viewer_3d (made for an iPad Pro 11-inch (M5)).
+ * Writes the try-out images for the binocular viewer in housing/ (made for an iPad Pro 11-inch (M5)).
  *
  * Each image fills the whole screen (2420 × 1668, the iPad's own pixels in landscape) and already has the
  * left-eye and right-eye pictures drawn on the two lenses. The app shows each image full-screen, so these work
  * without any app code for the two eyes. (Stage 5 will draw the two eye views in the app instead.)
- * They are the content of the visual-check version of the app (npm run build:check).
+ * They are the content of the app for now (listed in src/content.ts).
  *
- * Run: node scripts/visual-check-images.mjs   (writes src/media/visual-check/*.svg)
- * The photos in scripts/visual-check-photos are already scaled and cropped; credits are in photos.json.
+ * Run: node scripts/tryout-images.mjs   (writes public/media/tryout/*.svg)
+ * The photos in scripts/tryout-photos are already scaled and cropped; credits are in photos.json.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT = join(HERE, '..', 'src', 'media', 'visual-check');
-const PHOTOS = join(HERE, 'visual-check-photos'); // photos already scaled and cropped, with credits in photos.json
+const OUT = join(HERE, '..', 'public', 'media', 'tryout');
+const PHOTOS = join(HERE, 'tryout-photos'); // photos already scaled and cropped, with credits in photos.json
 
 // Screen: iPad Pro 11-inch (M5) in landscape, in device pixels (2 per CSS pixel).
 const W = 2420;
@@ -139,11 +139,7 @@ function fitCheck() {
       'fill="none" stroke="#ff9f1c" stroke-width="4" stroke-dasharray="20 14"/></g>',
   ).join('');
 
-  return svg(
-    'Visual check 1: fit check',
-    '',
-    screen + EYES.map((eye) => view(eye, eyePicture(eye))).join('') + openings,
-  );
+  return svg('Try-out 1: fit check', '', screen + EYES.map((eye) => view(eye, eyePicture(eye))).join('') + openings);
 }
 
 // ---------------------------------------------------------------- 2. Sharpness and distortion
@@ -177,7 +173,7 @@ function sharpness() {
 
   const picture = grid + card + notes;
   return svg(
-    'Visual check 2: sharpness and distortion',
+    'Try-out 2: sharpness and distortion',
     '',
     EYES.map((eye) => view(eye, at(eye, FOCUS_DISTANCE, picture))).join(''),
   );
@@ -213,7 +209,7 @@ function alignment() {
 
   const background = '<rect x="-700" y="-700" width="1400" height="1400" fill="#101418"/>';
   return svg(
-    'Visual check 3: vertical alignment',
+    'Try-out 3: vertical alignment',
     '',
     EYES.map((eye) =>
       view(eye, at(eye, FOCUS_DISTANCE, background + instructions + (eye.side === 'left' ? line : ticks))),
@@ -329,7 +325,7 @@ function caption(words) {
 function landscape(stereo) {
   const words = stereo ? '3D: each eye gets its own picture' : '2D: the same picture for both eyes';
   return svg(
-    stereo ? 'Visual check 5: landscape, stereo (3D)' : 'Visual check 4: landscape, flat (2D)',
+    stereo ? 'Try-out 5: landscape, stereo (3D)' : 'Try-out 4: landscape, flat (2D)',
     sceneDefs,
     EYES.map((eye) =>
       view(
@@ -346,7 +342,7 @@ function landscape(stereo) {
 // ---------------------------------------------------------------- 6 to 10. Real photos (flat)
 
 /**
- * A photo from scripts/visual-check-photos, already scaled so 1 photo pixel = 1 screen pixel. `left` and `top` say where
+ * A photo from scripts/tryout-photos, already scaled so 1 photo pixel = 1 screen pixel. `left` and `top` say where
  * its corner sits relative to the eye centre. The same photo goes to both eyes, moved like any flat picture.
  */
 function photo(p) {
@@ -359,7 +355,7 @@ function photo(p) {
     fill: '#9aa4ad',
   });
   return svg(
-    `Visual check photo: ${p.title}`,
+    `Try-out photo: ${p.title}`,
     image,
     credit + EYES.map((eye) => view(eye, at(eye, FOCUS_DISTANCE, '<use href="#photo"/>'))).join(''),
   );
@@ -380,10 +376,10 @@ mkdirSync(OUT, { recursive: true });
 for (const [name, content] of Object.entries(images)) writeFileSync(join(OUT, name), content);
 writeFileSync(
   join(OUT, 'CREDITS.txt'),
-  'Photos in the visual-check images (cropped and scaled):\n\n' +
+  'Photos in the try-out images (cropped and scaled):\n\n' +
     photos.map((p) => `${p.title}: ${p.credit}, ${p.license}, ${p.source}\n`).join(''),
 );
-console.log(`wrote ${Object.keys(images).length} images to src/media/visual-check/`);
+console.log(`wrote ${Object.keys(images).length} images to public/media/tryout/`);
 console.log(
   `lens centres: ${EYES.map((e) => `(${r2(e.x)}, ${CY})`).join(' and ')} px; ` +
     `flat pictures shifted ${inwardShift(FOCUS_DISTANCE)} px towards the centre`,

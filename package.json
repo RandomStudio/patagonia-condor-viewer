@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:check": "tsc -b && vite build --mode check --outDir dist-check",
     "preview": "vite preview",
     "lint": "oxlint",
     "format": "prettier --write ."

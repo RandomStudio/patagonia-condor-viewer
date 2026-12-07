@@ -1,4 +1,4 @@
-Photos in the visual-check images (cropped and scaled):
+Photos in the try-out images (cropped and scaled):
 
 Fitz Roy: Prissantenbär, Public domain, https://commons.wikimedia.org/wiki/File:Fitz_Roy_1.jpg
 Cuernos del Paine: Pedro Szekely, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg

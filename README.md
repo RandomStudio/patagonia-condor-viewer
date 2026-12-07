@@ -1,48 +1,50 @@
 # Hidden Treasures of Wild Patagonia — Interactive Viewer
 
-A web app for a binocular-style installation on an iPad Pro 11-inch (M5). Visitors turn a rotary wheel to move through a sequence of images. The wheel's microcontroller acts as a USB keyboard: clockwise types Right Arrow, anticlockwise Left Arrow. After the first launch the app works offline.
+The app for the binocular viewer in the installation. It runs on an iPad Pro 11-inch (M5) inside a 3D-printed viewer. Visitors turn a wheel to step through the images. Once installed, the app works without internet.
 
-| Folder      | Contents                                                            |
-| ----------- | ------------------------------------------------------------------- |
-| (root)      | The web app: React, TypeScript and Vite                             |
-| `firmware/` | Code for the wheel's microcontroller ([README](firmware/README.md)) |
-| `housing/`  | 3D-printable viewer and case ([README](housing/README.md))          |
+| Folder        | What it is                                                     |
+| ------------- | -------------------------------------------------------------- |
+| (this folder) | The app                                                        |
+| `firmware/`   | The code for the wheel ([README](firmware/README.md))          |
+| `housing/`    | The 3D-printable viewer and case ([README](housing/README.md)) |
 
-There are two versions of the app, built from the same code:
+For now the app shows ten try-out images: five test images to check the viewer, and five photos of Patagonia. The real content will replace them.
 
-| Version          | Shows                                                      | Build                 | Output        |
-| ---------------- | ---------------------------------------------------------- | --------------------- | ------------- |
-| **Normal**       | Placeholder images, until the real content arrives         | `npm run build`       | `dist/`       |
-| **Visual check** | Test slides and photos for checking the housing and lenses | `npm run build:check` | `dist-check/` |
+## Put the app on an iPad
 
-## Put it on an iPad
+1. Connect the iPad to Wi-Fi and open the app's address in Safari.
+2. Tap **Share** (on some iPads it's under **•••**), then **Add to Home Screen**, then **Add**. If there's an **Open as Web App** switch, leave it on.
+3. Open the app from the Home Screen and wait about 10 seconds while it saves everything.
+4. Check that it works without internet: turn on **Airplane Mode**, close the app (swipe it away), open it again and step through all ten images.
 
-The app has to be served over HTTPS, without password protection, to install and work offline. We use Cloudflare Workers:
+Always open the app from its Home Screen icon, not in Safari. In Safari the images don't line up with the viewer's lenses.
 
-1. **Build** (needs Node.js 20.19+ or 22.12+): `npm install`, then `npm run build` or `npm run build:check`.
-2. **Upload:** in the Cloudflare dashboard, create a Worker from static files and drag in `dist/` or `dist-check/`. Use a separate Worker for each version, for example `patagonia-viewer` and `patagonia-viewer-check`. To update, upload again to the same Worker.
-3. **Install:** on the iPad, open the address in Safari. Tap **Share** (on some versions under **•••**) → **Add to Home Screen**, leave **Open as Web App** on if shown, and tap **Add**. The visual-check version is named "Visual check".
-4. **First launch:** open the app from the Home Screen while online and wait about 10 seconds while it saves everything. To test: turn on Airplane Mode, close the app completely, open it again and step through every image.
-5. **Updating:** after uploading a new build, open the app once while online, close it completely and open it again. If it still shows the old version, remove the icon and install again.
+**For the installation:**
 
-Always open the app from its Home Screen icon. In a Safari tab the address bar takes up space, so the images no longer line up with the lenses.
+- Landscape, with the front camera at the top and rotation lock on (Control Centre).
+- **Settings → Display & Brightness → Auto-Lock → Never**, so the screen stays on.
+- Optional: **Guided Access** (Settings → Accessibility) keeps visitors inside the app.
 
-**For the installation:** landscape with the front camera at the top and rotation lock on; **Settings → Display & Brightness → Auto-Lock → Never**; optionally **Guided Access** (Settings → Accessibility) to keep visitors inside the app.
+**Controls:** turn the wheel, plugged into the iPad's USB-C port through a hub with charging pass-through. A keyboard's Right and Left Arrow keys do the same. The Previous / Next buttons on screen are temporary, for testing.
 
-**Controls:** the wheel, plugged into the iPad's USB-C port through a hub with charging pass-through, or Right / Left Arrow on a keyboard. The Previous / Next buttons are temporary, for testing by touch.
+**Other devices:** an iPhone works the same way. On Android or a computer, open the address in Chrome, which offers to install the app.
 
-**Other devices:** iPhone works like the iPad. On Android, use Chrome's ⋮ menu → **Install app**. On a Mac or PC, use the install button in Chrome's or Edge's address bar.
+## The try-out images
 
-## Visual-check slides
+| Image          | What to check                                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Fit check   | Without the viewer: a white frame runs along all four edges. With the viewer: the rings are centred in each lens, and each eye sees only its own word.            |
+| 2. Sharpness   | The text is sharp. The grid may bend a little near the edge; that's normal.                                                                                       |
+| 3. Alignment   | The two eyes' pictures are at the same height.                                                                                                                    |
+| 4–5. Landscape | The same drawing flat (4) and in 3D (5). Image 5 should look deeper.                                                                                              |
+| 6–10. Photos   | Real photos, to judge how actual content looks. They are from Wikimedia Commons; authors and licences are on each image and in `public/media/tryout/CREDITS.txt`. |
 
-Full-screen images at the iPad's own resolution (2420 × 1668), with each eye's picture centred on its lens of the housing.
+## Update the app (developer)
 
-| Slide          | Checks                                                                                                                                                          |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Fit check   | Without the viewer: the white frame runs along all four edges (image shown 1:1). With it: rings centred, how far each eye sees, each eye sees only its own word |
-| 2. Sharpness   | Focus and lens distortion                                                                                                                                       |
-| 3. Alignment   | Whether the two eyes' pictures are at the same height                                                                                                           |
-| 4–5. Landscape | Flat (2D) and stereo (3D) drawing                                                                                                                               |
-| 6–10. Photos   | Real photographic content                                                                                                                                       |
+Needs Node.js 20.19+ or 22.12+.
 
-`node scripts/visual-check-images.mjs` regenerates them into `src/media/visual-check/`. The lens positions and optics are constants at the top of the script and must match the housing. The photos are from Wikimedia Commons; their authors and licences are in `src/media/visual-check/CREDITS.txt` and on each slide.
+1. Run `npm install`, then `npm run build`. This makes the `dist` folder.
+2. In the Cloudflare dashboard, upload the `dist` folder to the Worker `patagonia-viewer`.
+3. On the iPad, open the app once while online, close it completely and open it again. If it still shows the old version, remove the icon and add it again.
+
+The try-out images are made by `node scripts/tryout-images.mjs`, from the photos in `scripts/tryout-photos/`.

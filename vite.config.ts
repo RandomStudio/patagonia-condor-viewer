@@ -55,47 +55,11 @@ function serviceWorker(): Plugin {
   };
 }
 
-/**
- * The visual-check version (`--mode check`) gets its own page title and app name,
- * so when both versions are installed, their Home Screen icons can be told apart.
- */
-function visualCheckLabel(): Plugin {
-  let outDir = '';
-
-  return {
-    name: 'visual-check-label',
-    configResolved(config) {
-      outDir = resolve(config.root, config.build.outDir);
-    },
-    transformIndexHtml(html) {
-      return html.replace(/<title>(.*?)<\/title>/, '<title>$1 (visual check)</title>');
-    },
-    // Runs once public/manifest.json has been copied to the build, and before the service worker step lists the files.
-    writeBundle() {
-      const file = join(outDir, 'manifest.json');
-      const manifest = JSON.parse(readFileSync(file, 'utf8'));
-      manifest.name += ' (visual check)';
-      manifest.short_name = 'Visual check';
-      writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
-    },
-  };
-}
-
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), serviceWorker(), ...(mode === 'check' ? [visualCheckLabel()] : [])],
-  resolve: {
-    alias: {
-      // The content list of the version being built (see src/content.ts). Only that list's images are
-      // imported, so only they end up in the build.
-      '@content-list': resolve(
-        import.meta.dirname,
-        mode === 'check' ? 'src/content/visual-check.ts' : 'src/content/placeholders.ts',
-      ),
-    },
-  },
+export default defineConfig({
+  plugins: [react(), serviceWorker()],
   // Listen on the local network (not just localhost) so the iPad can open the
   // dev server and the production preview over the same Wi-Fi.
   server: { host: true },
   preview: { host: true },
-}));
+});
