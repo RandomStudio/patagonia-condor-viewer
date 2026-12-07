@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { content } from './content';
 import Viewer from './Viewer';
 
@@ -13,9 +13,29 @@ function App() {
 
   // Move forward (positive step) or backward (negative step).
   // The updater form uses the latest index, so quick repeated presses are never lost.
-  const go = (step: number) => {
+  // useCallback keeps the same function between renders, so the key listener below
+  // is attached once instead of after every move.
+  const go = useCallback((step: number) => {
     setIndex((current) => wrap(current + step, content.length));
-  };
+  }, []);
+
+  // The rotary wheel is a USB keyboard to the iPad (see ipad/encoder_keyboard):
+  // each click clockwise types Right Arrow, each click anticlockwise Left Arrow.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') {
+        go(1);
+      } else if (event.key === 'ArrowLeft') {
+        go(-1);
+      } else {
+        return;
+      }
+      // Stop Safari from also using the key, for example to scroll the page.
+      event.preventDefault();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [go]);
 
   return (
     <main className="app">
