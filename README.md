@@ -74,7 +74,6 @@ The slides are full-screen images (2420 × 1668, the iPad Pro 11-inch's own pixe
 index.html                       Page shell (iPad viewport, manifest and icon links)
 vite.config.ts                   Vite configuration: version switch and service worker build step
 public/manifest.json             App name, icons and display mode, for installing
-public/manifest-check.json       The same for the visual-check version
 public/icons/                    App icons (icon.svg is the source of the PNGs)
 src/main.tsx                     Mounts the React app
 src/App.tsx                      Root component: navigation state and arrow-key input

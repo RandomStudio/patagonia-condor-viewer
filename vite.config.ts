@@ -56,16 +56,27 @@ function serviceWorker(): Plugin {
 }
 
 /**
- * The visual-check version (`--mode check`) gets its own page title and manifest (public/manifest-check.json),
+ * The visual-check version (`--mode check`) gets its own page title and app name,
  * so when both versions are installed, their Home Screen icons can be told apart.
  */
 function visualCheckLabel(): Plugin {
+  let outDir = '';
+
   return {
     name: 'visual-check-label',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
     transformIndexHtml(html) {
-      return html
-        .replace('href="/manifest.json"', 'href="/manifest-check.json"')
-        .replace(/<title>(.*?)<\/title>/, '<title>$1 (visual check)</title>');
+      return html.replace(/<title>(.*?)<\/title>/, '<title>$1 (visual check)</title>');
+    },
+    // Runs once public/manifest.json has been copied to the build, and before the service worker step lists the files.
+    writeBundle() {
+      const file = join(outDir, 'manifest.json');
+      const manifest = JSON.parse(readFileSync(file, 'utf8'));
+      manifest.name += ' (visual check)';
+      manifest.short_name = 'Visual check';
+      writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
     },
   };
 }
