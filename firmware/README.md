@@ -8,9 +8,12 @@
 | ------- | ---- |
 | CLK     | D0   |
 | DT      | D1   |
+| +       | 3V3  |
 | GND     | GND  |
 
-The `+` and `SW` pins stay unconnected. The XIAO plugs into the iPad's USB-C port through a hub with charging pass-through.
+Use 3V3, never 5V: the XIAO's pins don't take 5 V. On encoder boards like the KY-040, `+` feeds the board's own pull-up resistors; left unconnected, those resistors link CLK and DT and the clicks can be misread. A bare encoder without a `+` pin works too, on the XIAO's internal pull-ups. `SW` (the push button) stays unconnected.
+
+The XIAO plugs into the iPad's USB-C port through a hub with charging pass-through.
 
 ## Upload
 

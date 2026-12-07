@@ -7,8 +7,8 @@
 // Safari on iPad can't read MIDI or raw USB, but it does pass keyboard keys
 // to web pages, which is why the wheel pretends to be a keyboard.
 //
-// Wiring: CLK -> D0, DT -> D1, GND -> GND. The + and SW pins stay unconnected:
-// the pins use the XIAO's internal pull-ups. Board settings: see README.md.
+// Wiring: CLK -> D0, DT -> D1, + -> 3V3 (never 5V), GND -> GND; SW stays
+// unconnected. Wiring notes and board settings: see README.md.
 
 #include "USB.h"
 #include "USBHIDKeyboard.h"
