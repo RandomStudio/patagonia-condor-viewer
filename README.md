@@ -38,13 +38,3 @@ Always open the app from its Home Screen icon, not in Safari. In Safari the imag
 | 3. Alignment   | The two eyes' pictures are at the same height.                                                                                                                    |
 | 4–5. Landscape | The same drawing flat (4) and in 3D (5). Image 5 should look deeper.                                                                                              |
 | 6–10. Photos   | Real photos, to judge how actual content looks. They are from Wikimedia Commons; authors and licences are on each image and in `public/media/tryout/CREDITS.txt`. |
-
-## Update the app (developer)
-
-Needs Node.js 20.19+ or 22.12+.
-
-1. Run `npm install`, then `npm run build`. This makes the `dist` folder.
-2. In the Cloudflare dashboard, upload the `dist` folder to the Worker `patagonia-viewer`.
-3. On the iPad, open the app once while online, close it completely and open it again. If it still shows the old version, remove the icon and add it again.
-
-The try-out images are made by `node scripts/tryout-images.mjs`, from the photos in `scripts/tryout-photos/`.
