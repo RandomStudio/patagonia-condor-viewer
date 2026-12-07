@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:check": "vite --mode check",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "build:check": "tsc -b && vite build --mode check --outDir dist-check",
     "preview": "vite preview",
+    "preview:check": "vite preview --outDir dist-check",
+    "images:check": "node scripts/visual-check-images.mjs",
+    "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

@@ -48,16 +48,43 @@ function serviceWorker(): Plugin {
         .replace('__FILES__', JSON.stringify(urls, null, 2));
       writeFileSync(join(outDir, 'sw.js'), sw);
 
-      console.log(`\nservice worker: dist/sw.js caches ${files.length} files (version ${version})`);
+      console.log(
+        `\nservice worker: ${relative(root, outDir)}/sw.js caches ${files.length} files (version ${version})`,
+      );
+    },
+  };
+}
+
+/**
+ * The visual-check version (`--mode check`) gets its own page title and manifest (public/manifest-check.json),
+ * so when both versions are installed, their Home Screen icons can be told apart.
+ */
+function visualCheckLabel(): Plugin {
+  return {
+    name: 'visual-check-label',
+    transformIndexHtml(html) {
+      return html
+        .replace('href="/manifest.json"', 'href="/manifest-check.json"')
+        .replace(/<title>(.*?)<\/title>/, '<title>$1 (visual check)</title>');
     },
   };
 }
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), serviceWorker()],
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), serviceWorker(), ...(mode === 'check' ? [visualCheckLabel()] : [])],
+  resolve: {
+    alias: {
+      // The content list of the version being built (see src/content.ts). Only that list's images are
+      // imported, so only they end up in the build.
+      '@content-list': resolve(
+        import.meta.dirname,
+        mode === 'check' ? 'src/content/visual-check.ts' : 'src/content/placeholders.ts',
+      ),
+    },
+  },
   // Listen on the local network (not just localhost) so the iPad can open the
   // dev server and the production preview over the same Wi-Fi.
   server: { host: true },
   preview: { host: true },
-});
+}));

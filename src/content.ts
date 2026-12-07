@@ -3,22 +3,20 @@
  *
  * This file is data only: components render whatever is listed here and
  * know nothing about specific images.
+ *
+ * There are two versions of the app, chosen when it is built (see README):
+ * - the normal version shows the placeholders (src/content/placeholders.ts);
+ * - the visual-check version (`--mode check`) shows the test slides and photos for the viewer housing
+ *   (src/content/visual-check.ts).
+ * vite.config.ts points `@content-list` at one of the two, so a build contains, and caches for offline use,
+ * only its own version's images.
  */
 
 export interface ContentItem {
-  /**
-   * File location relative to the app (files live in public/).
-   * No leading slash, so it still works if the app is hosted in a subfolder.
-   */
+  /** URL of the image, as returned by importing the image file. */
   src: string;
   /** Short description of the image, read by screen readers. */
   alt: string;
 }
 
-export const content: ContentItem[] = [
-  { src: 'media/01.svg', alt: 'Placeholder 1' },
-  { src: 'media/02.svg', alt: 'Placeholder 2' },
-  { src: 'media/03.svg', alt: 'Placeholder 3' },
-  { src: 'media/04.svg', alt: 'Placeholder 4' },
-  { src: 'media/05.svg', alt: 'Placeholder 5' },
-];
+export { content } from '@content-list';

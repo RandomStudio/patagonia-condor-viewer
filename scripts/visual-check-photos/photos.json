@@ -1,0 +1,57 @@
+[
+  {
+    "file": "fitzroy.jpg",
+    "left": -573,
+    "top": -454,
+    "width": 1075,
+    "height": 1054,
+    "title": "Fitz Roy",
+    "credit": "Prissantenbär",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Fitz_Roy_1.jpg"
+  },
+  {
+    "file": "cuernos.jpg",
+    "left": -600,
+    "top": -600,
+    "width": 1200,
+    "height": 1062,
+    "title": "Cuernos del Paine",
+    "credit": "Pedro Szekely",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg"
+  },
+  {
+    "file": "glacier.jpg",
+    "left": -600,
+    "top": -475,
+    "width": 1200,
+    "height": 1000,
+    "title": "Perito Moreno Glacier",
+    "credit": "Luca Galuzzi",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_Patagonia_Argentina_Luca_Galuzzi_2005.JPG"
+  },
+  {
+    "file": "guanaco.jpg",
+    "left": -600,
+    "top": -600,
+    "width": 1200,
+    "height": 1050,
+    "title": "Guanaco",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guanaco_(Lama_guanicoe)_Leona_Amarga_3.jpg"
+  },
+  {
+    "file": "puma.jpg",
+    "left": -600,
+    "top": -600,
+    "width": 1200,
+    "height": 1118,
+    "title": "Puma",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puma_(Puma_concolor_concolor)_female_Leona_Amarga.jpg"
+  }
+]
