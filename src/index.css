@@ -17,14 +17,21 @@ body {
 .app {
   position: relative;
   height: 100%;
+  /* Cut off content past the screen's edges, so the page can't be dragged. */
+  overflow: hidden;
 }
 
-/* Fill the screen; `contain` shows the whole image, with black bars if the aspect ratios differ. */
+/*
+ * Content is drawn for the iPad Pro 11-inch (M5) screen: 1210 × 834 here. Show it at the same size in millimetres
+ * on the iPad in use (--scale, from src/screen.ts), centred on the screen; anything past the edges is cut off.
+ */
 .viewer {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(1210px * var(--scale));
+  height: calc(834px * var(--scale));
+  transform: translate(-50%, -50%);
 }
 
 /* Temporary on-screen controls (Stage 2 testing only). */

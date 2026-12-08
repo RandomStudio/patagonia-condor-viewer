@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { content } from './content';
+import { SCALE } from './screen';
 import Viewer from './Viewer';
 
 /** Keeps an index inside 0..length-1, wrapping around in both directions. */
@@ -38,7 +39,7 @@ function App() {
   }, [go]);
 
   return (
-    <main className="app">
+    <main className="app" style={{ '--scale': SCALE } as CSSProperties}>
       <Viewer item={content[index]} />
 
       {/* Temporary controls for testing with mouse or touch. */}

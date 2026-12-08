@@ -2,7 +2,8 @@
  * What the app shows, in order.
  *
  * For now these are the try-out images in public/media/tryout/, made by scripts/tryout-images.mjs
- * (photo credits: public/media/tryout/CREDITS.txt), and a test video made by scripts/viewer-video.sh.
+ * (photo credits: public/media/tryout/CREDITS.txt), a test video made by scripts/viewer-video.sh, and the ring
+ * test for the face test (a copy of housing/ring_test.png).
  */
 
 export interface ContentItem {
@@ -24,4 +25,5 @@ export const content: ContentItem[] = [
   { src: 'media/tryout/9-photo-guanaco.svg', alt: 'A guanaco on a hillside' },
   { src: 'media/tryout/10-photo-puma.svg', alt: 'A puma in the grass' },
   { src: 'media/video/condors-test.mp4', alt: 'Test video: Andean condors at their nest, flat (2D)' },
+  { src: 'media/tryout/ring-test.png', alt: 'Ring test: numbered rings round each lens centre, for the face test' },
 ];
