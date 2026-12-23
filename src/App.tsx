@@ -1,61 +1,74 @@
-import { useCallback, useEffect, useState, type CSSProperties } from 'react';
-import { content } from './content';
-import { SCALE } from './screen';
-import Viewer from './Viewer';
+import { useEffect, useState } from 'react';
+import { loadItems, type Item } from './content';
+import { DEFAULT_MEASUREMENTS } from './measurements';
+import Setup from './Setup';
+import Stereo from './Stereo';
 
-/** Keeps an index inside 0..length-1, wrapping around in both directions. */
-function wrap(index: number, length: number) {
-  return ((index % length) + length) % length;
-}
+/** The setup page shows the test chart. */
+const NO_ITEMS: Item[] = [];
+
+/** How long to press anywhere on the screen to open the setup page, in milliseconds. */
+const PRESS_FOR_SETUP_MS = 2000;
 
 function App() {
-  // Position of the item on screen. This single number is the whole navigation state.
-  const [index, setIndex] = useState(0);
+  const [items, setItems] = useState<Item[] | null>(null);
+  const [setup, setSetup] = useState(false);
 
-  // Move forward (positive step) or backward (negative step).
-  // The updater form uses the latest index, so quick repeated presses are never lost.
-  // useCallback keeps the same function between renders, so the key listener below
-  // is attached once instead of after every move.
-  const go = useCallback((step: number) => {
-    setIndex((current) => wrap(current + step, content.length));
+  // After a change on the setup page. If reading fails, the list stays as it was.
+  const reload = () => loadItems().then(setItems, readFailed);
+
+  useEffect(() => {
+    loadItems()
+      .catch((error) => {
+        readFailed(error);
+        return [];
+      })
+      .then((loaded) => {
+        setItems(loaded);
+        // Nothing to show yet: start on the setup page.
+        if (!loaded.length) setSetup(true);
+      });
   }, []);
 
-  // The rotary wheel is a USB keyboard to the iPad (see firmware/):
-  // each click clockwise types Right Arrow, each click anticlockwise Left Arrow.
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowRight') {
-        go(1);
-      } else if (event.key === 'ArrowLeft') {
-        go(-1);
-      } else {
-        return;
-      }
-      // Stop Safari from also using the key, for example to scroll the page.
-      event.preventDefault();
+    let timer = 0;
+    const press = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setSetup(true), PRESS_FOR_SETUP_MS);
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [go]);
+    const release = () => clearTimeout(timer);
+    // Keeps a finger resting on the screen for the app, so that iPadOS doesn't take it over for its own long-press
+    // handling and cancel it. Not on the setup page, whose buttons need their taps.
+    const keep = (event: TouchEvent) => {
+      if (!(event.target instanceof Element && event.target.closest('.setup'))) event.preventDefault();
+    };
+    addEventListener('pointerdown', press);
+    addEventListener('pointerup', release);
+    // A touch the iPad cancels, like a swipe from the edge or a hand holding the iPad, isn't a press.
+    addEventListener('pointercancel', release);
+    addEventListener('touchstart', keep, { passive: false });
+    return () => {
+      clearTimeout(timer);
+      removeEventListener('pointerdown', press);
+      removeEventListener('pointerup', release);
+      removeEventListener('pointercancel', release);
+      removeEventListener('touchstart', keep);
+    };
+  }, []);
+
+  // Black for the moment it takes to read the content.
+  if (!items) return null;
 
   return (
-    <main className="app" style={{ '--scale': SCALE } as CSSProperties}>
-      <Viewer item={content[index]} />
-
-      {/* Temporary controls for testing with mouse or touch. */}
-      <nav className="controls">
-        <button type="button" onClick={() => go(-1)}>
-          Previous
-        </button>
-        <span>
-          {index + 1} / {content.length}
-        </span>
-        <button type="button" onClick={() => go(1)}>
-          Next
-        </button>
-      </nav>
-    </main>
+    <>
+      <Stereo measurements={DEFAULT_MEASUREMENTS} items={setup ? NO_ITEMS : items} />
+      {setup && <Setup items={items} onChange={reload} onClose={() => setSetup(false)} />}
+    </>
   );
+}
+
+function readFailed(error: unknown) {
+  alert(`Couldn't read the content (${error}). Close the app and open it again.`);
 }
 
 export default App;

@@ -1,31 +1,68 @@
 /**
- * What the app shows, in order.
+ * The content: the pictures and videos added on the setup page.
  *
- * For now these are the try-out images in public/media/tryout/, made by scripts/tryout-images.mjs
- * (photo credits: public/media/tryout/CREDITS.txt), a test video made by scripts/viewer-video.sh, the same video
- * converted to 3D (depth estimated per frame by Depth Anything V2), and the ring test for the face test (a copy of
- * housing/ring_test.png).
+ * They are kept in the app's own storage on the iPad (IndexedDB), so they work without internet and never leave
+ * the iPad. Adding a file with the same name as one already there replaces it.
  */
 
-export interface ContentItem {
-  /** Address of the image, or of a video (.mp4), which plays muted on a loop. */
-  src: string;
-  /** Short description, read by screen readers. */
-  alt: string;
+export interface Item {
+  /** The file name. The items are shown in the order of their names. */
+  name: string;
+  file: File;
 }
 
-export const content: ContentItem[] = [
-  { src: 'media/tryout/1-fit-check.svg', alt: 'Try-out 1: fit check, rings around each lens centre' },
-  { src: 'media/tryout/2-sharpness.svg', alt: 'Try-out 2: sharpness text and distortion grid' },
-  { src: 'media/tryout/3-alignment.svg', alt: 'Try-out 3: vertical alignment of the two eyes' },
-  { src: 'media/tryout/4-landscape-2d.svg', alt: 'Try-out 4: landscape, flat (2D)' },
-  { src: 'media/tryout/5-landscape-3d.svg', alt: 'Try-out 5: landscape, stereo (3D)' },
-  { src: 'media/tryout/6-photo-fitzroy.svg', alt: 'Fitz Roy above a glacial lake' },
-  { src: 'media/tryout/7-photo-cuernos.svg', alt: 'Cuernos del Paine at sunrise' },
-  { src: 'media/tryout/8-photo-glacier.svg', alt: 'Perito Moreno Glacier' },
-  { src: 'media/tryout/9-photo-guanaco.svg', alt: 'A guanaco on a hillside' },
-  { src: 'media/tryout/10-photo-puma.svg', alt: 'A puma in the grass' },
-  { src: 'media/video/condors-test.mp4', alt: 'Test video: Andean condors at their nest, flat (2D)' },
-  { src: 'media/video/condors-3d.mp4', alt: 'Test video: Andean condors at their nest, converted to 3D' },
-  { src: 'media/tryout/ring-test.png', alt: 'Ring test: numbered rings round each lens centre, for the face test' },
-];
+/**
+ * Files with "3d" as a word in their name, like "4 Cliff 3d.mp4", hold a picture for each eye, side by side: the
+ * left eye's on the left. As a word, so that "13Dunes.mp4" or a code like "3D7F2A1C" in a name doesn't count.
+ */
+export function is3d(name: string) {
+  return /(^|[^a-z0-9])3d([^a-z0-9]|$)/i.test(name);
+}
+
+export async function loadItems() {
+  const items = await run<Item[]>('readonly', (store) => store.getAll());
+  // "2 …" before "10 …".
+  return items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+}
+
+export function addItem(file: File) {
+  return run('readwrite', (store) => store.put({ name: file.name, file } satisfies Item));
+}
+
+export function deleteItem(name: string) {
+  return run('readwrite', (store) => store.delete(name));
+}
+
+/** Runs one request on the stored content. It opens the storage for this request only, and closes it again. */
+function run<T>(mode: IDBTransactionMode, request: (store: IDBObjectStore) => IDBRequest): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('patagonia-viewer', 1);
+    // Gives up if the storage doesn't open, instead of waiting for ever (and showing a black screen).
+    const timeout = setTimeout(() => reject(new Error('The storage did not open')), 10_000);
+    open.onupgradeneeded = () => open.result.createObjectStore('content', { keyPath: 'name' });
+    open.onerror = () => {
+      clearTimeout(timeout);
+      reject(open.error);
+    };
+    open.onsuccess = () => {
+      clearTimeout(timeout);
+      const database = open.result;
+      try {
+        const transaction = database.transaction('content', mode);
+        const result = request(transaction.objectStore('content'));
+        // Done only once the transaction is complete, so that added content has been saved.
+        transaction.oncomplete = () => {
+          database.close();
+          resolve(result.result);
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error);
+        };
+      } catch (error) {
+        database.close();
+        reject(error);
+      }
+    };
+  });
+}
