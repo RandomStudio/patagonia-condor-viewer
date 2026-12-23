@@ -84,15 +84,16 @@ function Stereo({ measurements, items }: StereoProps) {
 
     function draw(now: number) {
       frame = 0;
-      // A video starting over has no picture for a moment: keep the last frame then, rather than flash black.
-      if ([current, transition?.from].some((index) => index !== undefined && restarting(media.get(index)))) {
-        redraw();
-        return;
-      }
       const progress = transition ? Math.min(1, Math.max(0, (now - transition.start) / TRANSITION_MS)) : 1;
       if (transition && progress === 1) {
         transition = null;
         update();
+      }
+      // A video starting over has no picture for a moment: keep the last frame then, rather than flash black. (Only
+      // the drawing waits: a transition still ends on time, so the wheel keeps working.)
+      if ([current, transition?.from].some((index) => index !== undefined && restarting(media.get(index)))) {
+        redraw();
+        return;
       }
 
       context.setTransform(1, 0, 0, 1, 0, 0);
