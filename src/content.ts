@@ -1,14 +1,14 @@
 /**
- * The images the app shows, in order.
+ * What the app shows, in order.
  *
- * For now these are the try-out images in public/media/tryout/, made by scripts/tryout-images.mjs.
- * Photo credits: public/media/tryout/CREDITS.txt.
+ * For now these are the try-out images in public/media/tryout/, made by scripts/tryout-images.mjs
+ * (photo credits: public/media/tryout/CREDITS.txt), and a test video made by scripts/viewer-video.sh.
  */
 
 export interface ContentItem {
-  /** Address of the image. */
+  /** Address of the image, or of a video (.mp4), which plays muted on a loop. */
   src: string;
-  /** Short description of the image, read by screen readers. */
+  /** Short description, read by screen readers. */
   alt: string;
 }
 
@@ -23,4 +23,5 @@ export const content: ContentItem[] = [
   { src: 'media/tryout/8-photo-glacier.svg', alt: 'Perito Moreno Glacier' },
   { src: 'media/tryout/9-photo-guanaco.svg', alt: 'A guanaco on a hillside' },
   { src: 'media/tryout/10-photo-puma.svg', alt: 'A puma in the grass' },
+  { src: 'media/video/condors-test.mp4', alt: 'Test video: Andean condors at their nest, flat (2D)' },
 ];

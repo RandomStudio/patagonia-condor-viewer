@@ -64,8 +64,27 @@ async function respond(request) {
   // ignoreVary: servers may send "Vary: Origin" (Vite's preview does), which would make the
   // app's script and stylesheet requests miss the cache. Our files are the same for everyone.
   const cached = await cache.match(request.mode === 'navigate' ? './' : request, { ignoreVary: true });
-  if (cached) return cached;
+  const range = request.headers.get('range');
+  if (cached) return range ? part(cached, range) : cached;
 
   log('from network:', path);
   return fetch(request);
+}
+
+// Videos are loaded in parts: the browser asks for a byte range ("Range: bytes=0-1"), and iPad Safari won't
+// play a video if it gets the whole file instead. So cut the requested part out of the cached file.
+async function part(response, range) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!match || (match[1] === '' && match[2] === '')) return response;
+  const blob = await response.blob();
+  const start = match[1] === '' ? Math.max(0, blob.size - Number(match[2])) : Number(match[1]);
+  const end = match[1] !== '' && match[2] !== '' ? Math.min(Number(match[2]), blob.size - 1) : blob.size - 1;
+  return new Response(blob.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') ?? 'application/octet-stream',
+      'Content-Range': `bytes ${start}-${end}/${blob.size}`,
+      'Content-Length': String(end - start + 1),
+    },
+  });
 }

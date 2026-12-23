@@ -8,14 +8,14 @@ The app for the binocular viewer in the installation. It runs on an iPad Pro 11-
 | `firmware/`   | The code for the wheel ([README](firmware/README.md))          |
 | `housing/`    | The 3D-printable viewer and case ([README](housing/README.md)) |
 
-For now the app shows ten try-out images: five test images to check the viewer, and five photos of Patagonia. The real content will replace them.
+For now the app shows ten try-out images (five test images to check the viewer, and five photos of Patagonia) and a test video of condors. The real content will replace them.
 
 ## Put the app on an iPad
 
 1. Connect the iPad to Wi-Fi and open the app's address in Safari.
 2. Tap **Share** (on some iPads it's under **•••**), then **Add to Home Screen**, then **Add**. If there's an **Open as Web App** switch, leave it on.
-3. Open the app from the Home Screen and wait about 10 seconds while it saves everything.
-4. Check that it works without internet: turn on **Airplane Mode**, close the app (swipe it away), open it again and step through all ten images.
+3. Open the app from the Home Screen and wait about 30 seconds while it saves everything.
+4. Check that it works without internet: turn on **Airplane Mode**, close the app (swipe it away), open it again and step through everything, including the video.
 
 Always open the app from its Home Screen icon, not in Safari. In Safari the images don't line up with the viewer's lenses.
 
@@ -38,3 +38,4 @@ Always open the app from its Home Screen icon, not in Safari. In Safari the imag
 | 3. Alignment   | The two eyes' pictures are at the same height.                                                                                                                    |
 | 4–5. Landscape | The same drawing flat (4) and in 3D (5). Image 5 should look deeper.                                                                                              |
 | 6–10. Photos   | Real photos, to judge how actual content looks. They are from Wikimedia Commons; authors and licences are on each image and in `public/media/tryout/CREDITS.txt`. |
+| 11. Condors    | Test footage, flat (2D), playing muted on a loop. Each eye sees about 70% of the picture's width, with thin black edges at the top and bottom.                    |
